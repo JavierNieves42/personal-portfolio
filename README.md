@@ -1,20 +1,11 @@
-# Javier Nieves-Vazquez — Combined Portfolio
+# Final portfolio — COMP 4005
 
-Combines the bold editorial colors, typography, animated geometric shapes, and skill filters of the expressive design with the polished coding illustration and professional skill-focused content of the original developer design. No reference mountain image.
+Requires Node.js 22.13 or newer (built-in SQLite). No external npm packages needed.
 
-Three pages: Home (`index.html`), Skills (`skills.html`), and Contact (`contact.html`). All CSS is external in `css/style.css`; JavaScript in `js/script.js`. Includes accessible table headers, input labels, form validation, mobile menu, theme switch, and filters.
+Run `npm start`, then open http://localhost:3000. Do not use Live Server for the final version: it cannot serve the API.
 
-Open `index.html` in a browser or VS Code Live Server. To publish, upload the *contents* of this folder to the root of a GitHub repository, then Settings → Pages → Deploy from a branch → main → /(root).
+## Deployment
+Create a new GitHub repository and upload the contents of this folder (package.json, server.js, projects.db, public/). On Render create a Web Service linked to that repository, choose Node, set build command `npm install`, start command `npm start`, and select an available plan. Use Node 22 or newer. The server serves both the website and API on the same origin. GitHub Pages cannot execute Node. The bundled SQLite database is read-only in normal use; no persistent disk is needed for these seeded records. Confirm current hosting plan and URL in the dashboard.
 
-**For Deliverable 2:** After publishing, run Lighthouse accessibility audits on the live Skills and Contact pages, capture screenshots, and prepare the required 1–2 page PDF report. The contact form validates but does not send email.
-
-
-## Enable real contact form delivery
-
-1. Create a free account at https://formspree.io/ and verify your email.
-2. Create a new form and select the email address that should receive messages.
-3. Copy your Formspree endpoint, which looks like `https://formspree.io/f/abcdefgh`.
-4. Open `contact.html` and use the configured endpoint `https://formspree.io/f/xljbrnnw` (already added).
-5. Publish the site and submit a test message from `contact.html`. Check your Formspree dashboard and inbox.
-
-The form does **not** deliver messages until the Formspree ID is configured. It uses JavaScript validation and an asynchronous POST request to Formspree, showing success only after the service accepts the submission. Formspree may require account verification and may apply spam protection and usage limits.
+## Verification
+Open all eight pages, test theme, menu, skill filters and contact form. Open /api/projects to verify JSON. Open projects.db in DB Browser for SQLite, Browse Data > projects, and capture a screenshot. Run new Lighthouse accessibility audits on the deployed Contact, Skills and Projects pages; record actual scores and findings in the report. The old audit is historical only. Review the Experience page and add verified employment details if desired.
